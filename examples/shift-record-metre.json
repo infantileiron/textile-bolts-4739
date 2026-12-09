@@ -1,0 +1,9 @@
+{
+  "shift_id": "SHIFT-20261208-AM",
+  "events": [
+    {"roll_id": "BT-101", "depot": "stage-west", "remaining_m": 17, "measured_at": "2026-12-08T08:05:00+08:00", "seq": 1, "event_id": "wh-101-m"},
+    {"roll_id": "BT-104", "depot": "stage-west", "remaining_m": 15, "measured_at": "2026-12-08T08:06:00+08:00", "seq": 1, "event_id": "wh-104-m"},
+    {"roll_id": "BT-107", "depot": "stage-west", "remaining_m": "1.005", "measured_at": "2026-12-08T08:07:00+08:00", "seq": 1, "event_id": "wh-107-m"},
+    {"roll_id": "BT-108", "depot": "stage-east", "remaining_m": 19, "measured_at": "2026-12-08T08:08:00+08:00", "seq": 1, "event_id": "wh-108-m"}
+  ]
+}

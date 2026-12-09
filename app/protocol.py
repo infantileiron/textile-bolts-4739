@@ -55,6 +55,15 @@ def dispatch_get(service, actor, path, query):
         return {"events": service.events(actor, query_integer(query, "after", 0))}
     if path == "/v1/measurements":
         return service.measurements(actor, query_integer(query, "generation"))
+    if path == "/v1/shift/readback":
+        shift_id = query.get("shift_id")
+        if not shift_id:
+            raise BusinessError("shift_id query parameter is required")
+        return service.shifts.readback(actor, shift_id, query.get("depot") or None)
+    if path == "/v1/shift/shifts":
+        return service.shifts.list_shifts(actor)
+    if path == "/v1/shift/versions":
+        return service.shifts.versions(actor)
     raise Missing("No such endpoint")
 
 
@@ -65,6 +74,18 @@ def dispatch_post(service, actor, path, payload, key):
         return service.preview(actor, payload)
     if path == "/v1/feedback":
         return service.add_feedback(actor, payload)
+    if path == "/v1/shift/handover":
+        return service.shifts.handover(actor, payload)
+    if path == "/v1/shift/record":
+        return service.shifts.record(actor, payload, key)
+    if path == "/v1/shift/seal":
+        return service.shifts.seal(actor, payload)
+    if path == "/v1/shift/publish-version":
+        return service.shifts.publish_version(actor, payload)
+    if path == "/v1/shift/rollback":
+        return service.shifts.rollback(actor, payload)
+    if path == "/v1/shift/verify-units":
+        return service.shifts.verify_units(actor, payload)
     commands = {"ingest", "stage", "publish", "rollback", "operate"}
     prefix = "/v1/"
     if path.startswith(prefix) and path[len(prefix):] in commands:

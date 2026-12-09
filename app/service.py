@@ -7,12 +7,14 @@ from app.jsoncodec import integer, object_value
 import platform
 from app.mutations import operate
 from app.search import live_search
+from app.shift_readback import ShiftReadbackService
 
 
 class CatalogService:
     def __init__(self, database):
         self.store = Store(database)
         self.store.initialize()
+        self.shifts = ShiftReadbackService(database)
 
     def seed(self):
         with self.store.transaction(write=True) as db:
@@ -116,3 +118,29 @@ class CatalogService:
                              "pass": actual == expected, "generation": result["generation"]})
         return {"project": PROFILE["title"], "examples": examples,
                 "passed": sum(example["pass"] for example in examples)}
+
+    # --- Shift readback facade (delegates to the shift subsystem) ---
+
+    def shift_readback(self, actor, shift_id, depot=None):
+        return self.shifts.readback(actor, shift_id, depot)
+
+    def shift_readback_summary(self, actor, shift_id, depot):
+        return self.shifts.readback_summary(actor, shift_id, depot)
+
+    def shift_handover(self, actor, payload):
+        return self.shifts.handover(actor, payload)
+
+    def shift_record(self, actor, payload, key=None):
+        return self.shifts.record(actor, payload, key)
+
+    def shift_seal(self, actor, payload):
+        return self.shifts.seal(actor, payload)
+
+    def shift_rollback(self, actor, payload):
+        return self.shifts.rollback(actor, payload)
+
+    def shift_publish_version(self, actor, payload):
+        return self.shifts.publish_version(actor, payload)
+
+    def shift_verify_units(self, actor, payload):
+        return self.shifts.verify_units(actor, payload)

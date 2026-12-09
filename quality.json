@@ -115,6 +115,42 @@
         "tests/test_domain.py::BoltTests.test_reservation_blocks_only_overlapping_interval",
         "tests/test_domain.py::BoltTests.test_malformed_query_and_event_fail"
       ]
+    },
+    {
+      "name": "班次回读·单位一致·封账与并发",
+      "paths": [
+        "app/shift_units.py",
+        "app/shift_events.py",
+        "app/shift_store.py",
+        "app/shift_index.py",
+        "app/shift_readback.py",
+        "app/shift_demo.py",
+        "app/shift_bench.py",
+        "app/readback.py",
+        "app/shifts.py",
+        "app/cli.py",
+        "app/cli_args.py",
+        "app/protocol.py",
+        "app/service.py",
+        "scripts/shift_scale_check.py"
+      ],
+      "tests": [
+        "tests/test_shift_readback.py::UnitConversionTests.test_metre_float_traps_convert_to_exact_mm",
+        "tests/test_shift_readback.py::UnitConversionTests.test_crafted_swap_pair_has_canonical_order_and_total",
+        "tests/test_shift_readback.py::OrderAndTotalTests.test_short_first_with_deterministic_tie_break",
+        "tests/test_shift_readback.py::OrderAndTotalTests.test_metre_and_millimetre_views_are_order_and_total_identical",
+        "tests/test_shift_readback.py::AttributionTests.test_remeasure_basis_attributes_by_measurement_window",
+        "tests/test_shift_readback.py::AttributionTests.test_arrival_basis_binds_late_records_to_the_shift_batch",
+        "tests/test_shift_readback.py::LateRecordsAndIdempotencyTests.test_late_remeasure_with_new_sequence_is_accepted",
+        "tests/test_shift_readback.py::LateRecordsAndIdempotencyTests.test_concurrent_identical_keyed_records_apply_once",
+        "tests/test_shift_readback.py::SealAndVersionTests.test_seal_freezes_order_and_numbers",
+        "tests/test_shift_readback.py::SealAndVersionTests.test_backfill_after_seal_is_audited_but_never_changes_readback",
+        "tests/test_shift_readback.py::SealAndVersionTests.test_version_switch_and_rollback_move_open_shift_only",
+        "tests/test_shift_readback.py::ConcurrencyTests.test_concurrent_reads_and_backfills_keep_sealed_snapshot",
+        "tests/test_shift_readback.py::HttpShiftTests.test_shift_http_auth_roles_and_flow",
+        "tests/test_shift_readback.py::CliShiftTests.test_cli_handover_record_readback_flow",
+        "tests/test_shift_readback.py::ScaleBenchmarkFunctionTests.test_small_scale_benchmark_passes_and_verifies"
+      ]
     }
   ],
   "pitfalls": [

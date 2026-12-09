@@ -1,0 +1,9 @@
+{
+  "shift_id": "SHIFT-20261208-AM",
+  "label": "巡演日早班·底衬核对",
+  "on_duty_at": "2026-12-08T07:50:00+08:00",
+  "off_duty_at": "2026-12-08T16:30:00+08:00",
+  "attribution": "arrival_at",
+  "note": "交班现场选定：迟到复尺按到班批次归批（arrival_at）",
+  "decided_at": "2026-12-08T07:55:00+08:00"
+}

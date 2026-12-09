@@ -19,6 +19,17 @@
 | POST | /v1/operate | command、payload、expected_generation |
 | GET | /v1/audit | after |
 | GET | /v1/measurements | generation |
+| GET | /v1/shift/readback | shift_id、可选 depot；按班次+取货库返回短余量优先的候选顺序与毫米合计 |
+| GET | /v1/shift/shifts | 班次、归批口径与封账状态 |
+| GET | /v1/shift/versions | 班次数据换版历史 |
+| POST | /v1/shift/handover | shift_id、on_duty_at、可选 off_duty_at、attribution（arrival_at/remeasure_at）、note |
+| POST | /v1/shift/record | 单事件或 `{"shift_id","events":[...]}`，长度用 remaining_m/remaining_mm；支持 Idempotency-Key |
+| POST | /v1/shift/seal | shift_id、note；封账后回读冻结原顺序与原数 |
+| POST | /v1/shift/publish-version | reason；把当前班次状态物化为新版本 |
+| POST | /v1/shift/rollback | target_version；开放班次恢复到历史版本 |
+| POST | /v1/shift/verify-units | metre_events 与 millimetre_events，核对顺序/合计一致 |
+
+班次回读的口径、封账与并发语义见 [班次回读](shift-readback.md)。
 
 变更请求需指定 Idempotency-Key。同账号使用相同键重放内容会读回原结果。换内容须换键。
 输入错误、未授权、版本冲突分别返回 400、401/403、409。错误响应带 error 和 message。

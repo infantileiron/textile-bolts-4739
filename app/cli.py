@@ -9,6 +9,9 @@ from app.errors import BusinessError, PayloadTooLarge
 from app.http_api import create_server
 from app.jsoncodec import MAX_BODY, dump, load, object_value
 from app.service import CatalogService
+from app.shift_bench import run_benchmark as run_shift_benchmark
+from app.shift_demo import run_demo as run_shift_demo
+from app.shift_readback import ShiftReadbackService
 
 
 def input_file(path):
@@ -51,7 +54,32 @@ def command_handler(args, service, actor):
         return {"events": service.events(actor, args.after)}
     if command == "measurements":
         return service.measurements(actor, args.generation)
+    if command == "shift-bench":
+        return run_shift_benchmark(
+            db_path=args.bench_db, candidates=args.candidates, searches=args.searches,
+            depots=args.depots, roll_pool=args.roll_pool, unique_rolls=args.unique_rolls,
+            verify_sample=args.verify, rich_sample=args.rich_sample,
+            cleanup_db=args.cleanup_db)
+    shifts = ShiftReadbackService(args.db)
+    if command == "shift-versions":
+        return shifts.versions(actor)
+    if command == "shift-shifts":
+        return shifts.list_shifts(actor)
+    if command == "shift-demo":
+        return run_shift_demo(None, actor)
     body = input_file(args.input)
+    if command == "shift-handover":
+        return shifts.handover(actor, body)
+    if command == "shift-record":
+        return shifts.record(actor, body, args.key)
+    if command == "shift-readback":
+        return shifts.readback(actor, body.get("shift_id"), body.get("depot"))
+    if command == "shift-seal":
+        return shifts.seal(actor, body)
+    if command == "shift-rollback":
+        return shifts.rollback(actor, body)
+    if command == "shift-verify":
+        return shifts.verify_units(actor, body)
     if command == "search":
         return service.search(actor, body, args.observe)
     if command == "preview":

@@ -1,0 +1,15 @@
+{
+  "shift_id": "UNIT-CHECK",
+  "depot": "stage-west",
+  "attribution": "arrival_at",
+  "metre_events": [
+    {"roll_id": "BT-104", "remaining_m": 15, "measured_at": "2026-12-08T08:06:00+08:00"},
+    {"roll_id": "BT-107", "remaining_m": "1.005", "measured_at": "2026-12-08T08:07:00+08:00"},
+    {"roll_id": "BT-109", "remaining_m": 0.012, "measured_at": "2026-12-08T08:07:30+08:00"}
+  ],
+  "millimetre_events": [
+    {"roll_id": "BT-104", "remaining_mm": 15000, "measured_at": "2026-12-08T08:06:00+08:00"},
+    {"roll_id": "BT-107", "remaining_mm": 1005, "measured_at": "2026-12-08T08:07:00+08:00"},
+    {"roll_id": "BT-109", "remaining_mm": 12, "measured_at": "2026-12-08T08:07:30+08:00"}
+  ]
+}

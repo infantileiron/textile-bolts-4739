@@ -16,6 +16,25 @@ python3 -m app operate examples/operation.json --key sample-operation
 python3 -m unittest
 ```
 
+## 班次底衬候选回读
+
+装台组按班次与取货库核对底衬卷：米/毫米输入统一精确归一为整数毫米后排序与合计，
+短余量卷先排、同余量按卷号兜底，换单位复核顺序与合计不变；迟到复尺照收，归批口径
+（按到班时刻 `arrival_at` 或按复尺时刻 `remeasure_at`）由交班现场选定并写明；
+封账班次冻结原顺序原数，补录/换版/回滚只影响未封账班次。
+
+```sh
+python3 -m app shift-demo                                   # 16 项端到端自检
+python3 -m app shift-handover examples/shift-handover.json  # 交班选定归批口径
+python3 -m app shift-record examples/shift-record-metre.json --key metre-1
+python3 -m app --role viewer shift-readback examples/shift-readback.json
+python3 -m app shift-verify examples/shift-verify.json      # 米/毫米一致性核对
+python3 -m app shift-bench                                  # 300 万候选 / 12 万次回读
+```
+
+规模门禁（本机实测）：12 万次回读约 0.62 s（≤1.5 s），峰值 RSS 约 138 MiB（≤160 MiB）。
+完整规则、HTTP 字段与压测说明见 [docs/shift-readback.md](docs/shift-readback.md)。
+
 正常样例首条结果为 `BT-104`。异常样例命令报告结构化输入错误。
 
 ## 业务流程
